@@ -1,0 +1,33 @@
+answer_params = [
+  { number: '1', prefix: '', question: 'Избрать Председателем собрания', vote: :yes },
+  { number: '1', prefix: '', question: 'Избрать Секретарем собрания', vote: :yes },
+  { number: '1', prefix: '', question: 'Утвердить план работ на 2026 год', vote: :yes },
+  { number: '2', prefix: '', question: 'Избрать Председателем собрания', vote: :yes },
+  { number: '2', prefix: '', question: 'Избрать Секретарем собрания', vote: :no },
+  { number: '2', prefix: '', question: 'Утвердить план работ на 2026 год', vote: :yes },
+  { number: '3', prefix: '', question: 'Избрать Председателем собрания', vote: :yes },
+  { number: '3', prefix: '', question: 'Избрать Секретарем собрания', vote: :yes },
+  { number: '3', prefix: '', question: 'Утвердить план работ на 2026 год', vote: :neutral },
+  { number: '4', prefix: '', question: 'Избрать Председателем собрания', vote: :no },
+  { number: '4', prefix: '', question: 'Избрать Секретарем собрания', vote: :no },
+  { number: '4', prefix: '', question: 'Утвердить план работ на 2026 год', vote: :yes },
+  { number: '5', prefix: '', question: 'Избрать Председателем собрания', vote: :yes },
+  { number: '5', prefix: '', question: 'Избрать Секретарем собрания', vote: :yes },
+  { number: '5', prefix: '', question: 'Утвердить план работ на 2026 год', vote: :yes },
+  { number: '6', prefix: '', question: 'Избрать Председателем собрания', vote: :yes },
+  { number: '6', prefix: '', question: 'Избрать Секретарем собрания', vote: :neutral },
+  { number: '6', prefix: '', question: 'Утвердить план работ на 2026 год', vote: :yes },
+  { number: '7', prefix: '', question: 'Избрать Председателем собрания', vote: :yes },
+  { number: '7', prefix: '', question: 'Избрать Секретарем собрания', vote: :yes },
+  { number: '7', prefix: '', question: 'Утвердить план работ на 2026 год', vote: :yes }
+]
+
+answer_params.each do |params|
+  apartment = Apartment.by_number(params[:number]).by_prefix(params[:prefix]).take
+  question = Question.by_name(params[:question]).take
+  next unless apartment && question
+
+  Answer.find_or_create_by(apartment: apartment, question: question) do |answer|
+    answer.vote = params[:vote]
+  end
+end

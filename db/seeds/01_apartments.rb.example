@@ -1,0 +1,24 @@
+apartment_params = [
+  { number: '1', prefix: '', name: 'Квартира 1', area: 50.0 },
+  { number: '2', prefix: '', name: 'Квартира 2', area: 60.0 },
+  { number: '3', prefix: '', name: 'Квартира 3', area: 45.5 },
+  { number: '4', prefix: '', name: 'Квартира 4', area: 70.2 },
+  { number: '5', prefix: '', name: 'Квартира 5', area: 55.0 },
+  { number: '6', prefix: '', name: 'Квартира 6', area: 62.1 },
+  { number: '7', prefix: '', name: 'Квартира 7', area: 48.0 },
+  { number: '8', prefix: '', name: 'Квартира 8', area: 75.0 },
+  { number: '9', prefix: '', name: 'Квартира 9', area: 40.0 },
+  { number: '10', prefix: '', name: 'Квартира 10', area: 65.0 },
+  { number: '11', prefix: '', name: '', fragmented: true, area: 50 },
+  { number: '11', prefix: 'Андрей', name: '', area: 20, parent: '11' },
+  { number: '11', prefix: 'Наталья', name: '', area: 30, parent: '11' }
+]
+
+apartment_params.each do |params|
+  Apartment.find_or_create_by(number: params[:number], prefix: params[:prefix]) do |apartment|
+    apartment.name = params[:name]
+    apartment.area = params[:area]
+    apartment.fragmented = params[:fragmented] if params[:fragmented]
+    apartment.parent_apartment = Apartment.find_by(number: params[:parent], fragmented: true) if params[:parent]
+  end
+end

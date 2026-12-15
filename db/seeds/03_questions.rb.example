@@ -1,0 +1,9 @@
+question_params = [
+  { survey_name: '14.03.2026', name: 'Избрать Председателем собрания' },
+  { survey_name: '14.03.2026', name: 'Избрать Секретарем собрания' },
+  { survey_name: '14.03.2026', name: 'Утвердить план работ на 2026 год', absolute: true }
+]
+
+question_params.each do |params|
+  Question.find_or_create_by(name: params[:name], survey: Survey.find_by(name: params[:survey_name]))
+end

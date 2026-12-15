@@ -1,0 +1,7 @@
+survey_params = [
+  { name: '14.03.2026', description: 'Общее собрание собственников' }
+]
+
+survey_params.each do |params|
+  Survey.find_or_create_by(name: params[:name], description: params[:description])
+end
