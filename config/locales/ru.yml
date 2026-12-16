@@ -32,6 +32,29 @@ ru:
         absolute: Абсолютное большинство
 
   apartments:
+    index:
+      title: "Квартиры"
+      number: "Номер"
+      prefix: "Префикс"
+      parent: "Родитель"
+      name: "Название"
+      fragmented: "Разделена"
+      area: "Площадь (м²)"
+      actions: "Действия"
+      new: "Новая квартира"
+    new:
+      title: "Новая квартира"
+    edit:
+      title: "Редактирование квартиры"
+    form:
+      number_placeholder: "Введите номер квартиры"
+      prefix_placeholder: "например: к, стр, корп"
+      name_placeholder: "Название квартиры"
+      fragmented_label: "Разделенная квартира (несколько собственников)"
+      area_placeholder: "Площадь в квадратных метрах"
+      parent_label: "Родительская квартира"
+      parent_blank: "Выберите родительскую квартиру (опционально)"
+      submit: "Сохранить квартиру"
     create:
       success: Квартира успешно создана
     update:
@@ -40,28 +63,28 @@ ru:
       success: Квартира успешно удалена
     area_mismatch:
       alert: "Следующие квартиры имеют несоответствие заявленой площади и дробей: %{numbers}"
-
-  questions:
-    index:
-      title: Вопросы
-      name: Название
-      absolute: Абсолютное большинство
-      actions: Действия
-      new: Новый вопрос
-    create:
-      success: Вопрос успешно создан
-    update:
-      success: Вопрос успешно обновлен
-    destroy:
-      success: Вопрос успешно удален
+    actions:
+      edit: "Изменить"
+      delete: "Удалить"
+      confirm: "Вы уверены?"
 
   surveys:
     index:
-      title: Опросы
-      buttons:
-        questions: Вопросы
-        answers: Редактирование ответов
-        results: Результаты
+      title: "Опросы"
+      name: "Название"
+      description: "Описание"
+      actions: "Действия"
+      new: "Новый опрос"
+    new:
+      title: "Новый опрос"
+    edit:
+      title: "Редактирование опроса"
+    form:
+      name_label: "Название опроса"
+      name_placeholder: "Введите название опроса"
+      description_label: "Описание"
+      description_placeholder: "Описание опроса"
+      submit: "Сохранить опрос"
     create:
       success: Опрос успешно создан
     update:
@@ -87,8 +110,60 @@ ru:
       votes_count: Кол-во голосов
     actions:
       back: Назад
+      edit: "Изменить"
+      delete: "Удалить"
+      confirm: "Вы уверены?"
+      questions: "Вопросы"
+      answers: "Голосование"
+      results: "Результаты"
+
+  questions:
+    index:
+      title: "Вопросы для опроса: %{survey_name}"
+      name: "Название вопроса"
+      absolute: "Абсолютное большинство"
+      actions: "Действия"
+      new: "Добавить вопрос"
+    new:
+      title: "Новый вопрос"
+    edit:
+      title: "Редактирование вопроса"
+    form:
+      name_label: "Название вопроса"
+      name_placeholder: "Введите текст вопроса"
+      absolute_label: "Учитывать абсолютное большинство (считать не проголосовавших как против)"
+      submit: "Сохранить вопрос"
+    create:
+      success: Вопрос успешно создан
+    update:
+      success: Вопрос успешно обновлен
+    destroy:
+      success: Вопрос успешно удален
+    actions:
+      edit: "Изменить"
+      delete: "Удалить"
+      confirm: "Вы уверены?"
+      back: "Назад к опросам"
 
   answers:
+    edit:
+      title: "Ввод голосов по опросу: %{survey_name}"
+      apartment: "Квартира"
+      area: "Площадь"
+      save_all: "Сохранить все голоса"
+      back: "Назад к опросам"
     update:
       success: Ответы успешно обновлены
       error: "Ошибка: %{message}"
+
+  pages:
+    home:
+      title: "Системы подсчета голосов в МКД"
+      subtitle: "Автоматизация голосования собственников помещений в зависимости от владеемой площади. Учет долевой собственности и абсолютного большинства."
+      apartments_link: "Управление квартирами"
+      surveys_link: "Список опросов"
+      apartments_card_title: "Квартиры и площади"
+      apartments_card_desc: "Учет всех помещений дома, включая разделенные квартиры с несколькими собственниками (параметр fragmented), расчет площадей и долей."
+      surveys_card_title: "Опросы и голосования"
+      surveys_card_desc: "Создание вопросов, сбор голосов (За / Против / Воздержался) и автоматический расчет процентов по площади с учетом абсолютного голосования."
+

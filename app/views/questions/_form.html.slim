@@ -1,27 +1,30 @@
-= form_with(model: [@survey, question]) do |form|
+= form_with(model: [@survey, question], class: "needs-validation") do |form|
   - if question.errors.any?
     .row
       .col-md-3
       .col-md-6
         .alert.alert-danger.alert-dismissible.fade.show role="alert"
-          h4.alert-heading = t('errors.template.header', count: question.errors.count, model: Question.model_name.human)
+          h4.alert-heading = "#{pluralize(question.errors.count, t('errors.template.header.few', count: question.errors.count, model: Question.model_name.human))}"
           ul.mb-0
             - question.errors.each do |error|
               li = error.full_message
-          button.btn-close type="button" data-bs-dismiss="alert" aria-label=t('close')
+          button.btn-close type="button" data-bs-dismiss="alert" aria-label="Close"
+    .col-md-2
 
   .row
     .col-md-3
     .col-md-6
       .mb-3
-        = form.label :name, class: "form-label fw-bold"
-        = form.text_field :name, class: "form-control", placeholder: t('activerecord.attributes.question.name')
+        = form.label :name, t('questions.form.name_label'), class: "form-label fw-bold"
+        = form.text_field :name, class: "form-control", placeholder: t('questions.form.name_placeholder')
 
-      .mb-3.form-check
-        = form.check_box :absolute, class: "form-check-input"
-        = form.label :absolute, class: "form-check-label"
+      .mb-3
+        .form-check.form-switch
+          = form.check_box :absolute, class: "form-check-input"
+          = form.label :absolute, class: "form-check-label fw-bold"
+          small.form-text.d-block.text-muted = t('questions.form.absolute_label')
 
       .mt-4
-        = form.submit t('submit'), class: "btn btn-primary px-4"
-        = link_to t('cancel'), survey_questions_path(@survey), class: "btn btn-secondary ms-2"
+        = form.submit t('questions.form.submit'), class: "btn btn-primary px-4"
+        = link_to t('questions.actions.back'), survey_questions_path(@survey), class: "btn btn-secondary ms-2"
       .col-md-2

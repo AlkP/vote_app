@@ -1,19 +1,19 @@
 .p-5.mb-4.bg-light.rounded-3
   .container-fluid.py-4
-    h1.display-5.fw-bold Системы подсчета голосов в МКД
-    p.col-md-8.fs-4 Автоматизация голосования собственников помещений в зависимости от владеемой площади. Учет долевой собственности и абсолютного большинства.
+    h1.display-5.fw-bold = t('.title')
+    p.col-md-8.fs-4 = t('.subtitle')
     .d-flex.gap-3.mt-4
-      = link_to 'Управление квартирами', apartments_path, class: 'btn btn-primary btn-lg px-4'
-      = link_to 'Список опросов', surveys_path, class: 'btn btn-outline-secondary btn-lg px-4'
+      = link_to t('.apartments_link'), apartments_path, class: 'btn btn-primary btn-lg px-4'
+      = link_to t('.surveys_link'), surveys_path, class: 'btn btn-outline-secondary btn-lg px-4'
 
 .row.align-items-md-stretch.mt-4
   .col-md-6.mb-4
     .h-100.p-5.bg-white.border.rounded-3
-      h2 Квартиры и площади
-      p Учет всех помещений дома, включая разделенные квартиры с несколькими собственниками (параметр `fragmented`), расчет площадей и долей.
-      = link_to 'Перейти к квартирам', apartments_path, class: 'btn btn-outline-primary'
+      h2 = t('.apartments_card_title')
+      p = t('.apartments_card_desc')
+      = link_to t('.apartments_link'), apartments_path, class: 'btn btn-outline-primary'
   .col-md-6.mb-4
     .h-100.p-5.bg-white.border.rounded-3
-      h2 Опросы и голосования
-      p Создание вопросов, сбор голосов (За / Против / Воздержался) и автоматический расчет процентов по площади с учетом абсолютного голосования.
-      = link_to 'Перейти к опросам', surveys_path, class: 'btn btn-outline-primary'
+      h2 = t('.surveys_card_title')
+      p = t('.surveys_card_desc')
+      = link_to t('.surveys_link'), surveys_path, class: 'btn btn-outline-primary'

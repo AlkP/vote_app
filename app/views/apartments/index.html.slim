@@ -1,19 +1,19 @@
-h1.mb-4 Apartments
+h1.mb-4 = t('.title')
 
 .table-responsive
   table.table.table-striped.table-hover.align-middle
     thead.table-dark
       tr
-        th Number
-        th Prefix
-        th Parent
-        th Name
-        th Fragmented
-        th Area
-        th.text-center Actions
+        th = t('.number')
+        th = t('.prefix')
+        th = t('.parent')
+        th = t('.name')
+        th = t('.fragmented')
+        th = t('.area')
+        th.text-center = t('.actions')
     tbody
       - @apartments.each do |apartment|
         == render apartment
 
 .d-flex.justify-content-end.mt-3
-  = link_to "New apartment", new_apartment_path, class: "btn btn-primary"
+  = link_to t('.new'), new_apartment_path, class: "btn btn-primary"

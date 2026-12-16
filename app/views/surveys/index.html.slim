@@ -1,18 +1,18 @@
-h1 = I18n.t('surveys.index.title')
+h1.mb-4 = t('.title')
 
 .table-responsive
   table.table.table-striped.table-hover.align-middle
     thead.table-dark
       tr
         th
-        th Name
+        th = t('.name')
         th
         th
         th
-        th.text-center Actions
+        th.text-center = t('.actions')
     tbody
       - @surveys.each do |survey|
         == render survey
 
 .d-flex.justify-content-end.mt-3
-  = link_to "New survey", new_survey_path, class: "btn btn-primary"
+  = link_to t('.new'), new_survey_path, class: "btn btn-primary"

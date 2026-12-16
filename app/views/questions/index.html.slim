@@ -1,16 +1,16 @@
-h1 = t('questions.index.title')
+h1.mb-4 = t('.title', survey_name: @survey.name)
 
 .table-responsive
   table.table.table-striped.table-hover.align-middle
     thead.table-dark
       tr
-        th = t('questions.index.name')
-        th = t('questions.index.absolute')
-        th.text-center = t('questions.index.actions')
+        th = t('.name')
+        th = t('.absolute')
+        th.text-center = t('.actions')
     tbody
       - @questions.each do |question|
         == render question
 
-.d-flex.justify-content-end.mt-3
-  = link_to t('back'), surveys_path, class: "btn btn-secondary me-2"
-  = link_to t('questions.index.new'), new_survey_question_path(@survey), class: "btn btn-primary"
+.d-flex.justify-content-between.mt-3
+  = link_to t('.new'), new_survey_question_path(@survey), class: "btn btn-primary"
+  = link_to t('.back'), surveys_path, class: "btn btn-secondary"
