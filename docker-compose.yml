@@ -6,8 +6,5 @@ services:
     environment:
       - SECRET_KEY_BASE=${SECRET_KEY_BASE:-56162d94971bced8d0de00b05dcaa7aa72eef4f330930a69ea75e46b4f9a62e2c8a62cc3741d85cc983bb1423833243862a5b703a721ba46b4700899937079a3}
     volumes:
-      - vote_app_storage:/rails/storage
+      - ./storage:/rails/storage
     restart: unless-stopped
-
-volumes:
-  vote_app_storage:

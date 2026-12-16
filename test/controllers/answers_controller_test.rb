@@ -25,8 +25,6 @@ class AnswersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'should destroy answer when blank vote submitted' do
-    answer = Answer.find_or_create_by!(apartment: @apartment, question: @question, vote: :yes)
-
     key = "#{@apartment.id}_#{@question.id}"
     assert_difference('Answer.count', -1) do
       patch survey_answers_url(@survey), params: { answers: { key => '' } }

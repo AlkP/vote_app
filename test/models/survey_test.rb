@@ -22,7 +22,7 @@ class SurveyTest < ActiveSupport::TestCase
 
   test 'has many questions and deletes dependent' do
     question_count = @survey.questions.count
-    assert question_count > 0
+    assert question_count.positive?
     assert_difference('Question.count', -question_count) do
       @survey.destroy
     end

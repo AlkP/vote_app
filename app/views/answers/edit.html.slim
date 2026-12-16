@@ -1,17 +1,20 @@
-h2.mb-4 = @survey.name
+h2.mb-4 = t('.title', survey_name: @survey.name)
 
-= form_with url: survey_answers_path(@survey), method: :patch, local: true do |f|
+= form_with url: survey_answers_path(@survey), method: :patch, local: true, data: { controller: "answers" } do |f|
   .survey-table-responsive.table-responsive
     table.table.table-sm.table-bordered.table-hover
       thead.table-dark
         tr
-          th Apartment
+          th.text-nowrap style="width: 185px;" = t('.apartment')
           - @questions.each_with_index do |question, index|
             th.text-center = index + 1
       tbody
         - @apartments.each do |apartment|
           tr
-            td.fw-bold = "#{apartment.number} #{apartment.prefix}".strip
+            td.fw-bold
+              .d-flex.align-items-center.justify-content-start.px-1
+                span.row-indicator.me-2
+                span = "#{apartment.number} #{apartment.prefix}".strip
             - @questions.each do |question|
               - key = "#{apartment.id}_#{question.id}"
               - current_answer = @answers[[apartment.id, question.id]]
@@ -20,8 +23,9 @@ h2.mb-4 = @survey.name
                 = f.select "answers[#{key}]",
                         vote_options(vote),
                         {},
-                        class: "form-select form-select-sm #{vote_bg_class(vote)}"
+                        class: "form-select form-select-sm #{vote_bg_class(vote)}",
+                        data: { action: "change->answers#change" }
 
   .d-flex.justify-content-end.mt-3
-    = link_to "Back", surveys_path, class: "btn btn-secondary me-2"
-    = f.submit "Save All", class: "btn btn-primary"
+    = link_to t('.back'), surveys_path, class: "btn btn-secondary me-2"
+    = f.submit t('.save_all'), class: "btn btn-primary"
