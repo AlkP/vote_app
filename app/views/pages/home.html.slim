@@ -1,14 +1,19 @@
-h1 Pages#home
-p Find me in app/views/pages/home.html.slim
+.p-5.mb-4.bg-light.rounded-3
+  .container-fluid.py-4
+    h1.display-5.fw-bold Системы подсчета голосов в МКД
+    p.col-md-8.fs-4 Автоматизация голосования собственников помещений в зависимости от владеемой площади. Учет долевой собственности и абсолютного большинства.
+    .d-flex.gap-3.mt-4
+      = link_to 'Управление квартирами', apartments_path, class: 'btn btn-primary btn-lg px-4'
+      = link_to 'Список опросов', surveys_path, class: 'btn btn-outline-secondary btn-lg px-4'
 
-button.btn.btn-primary type="button" data-bs-toggle="modal" data-bs-target="#exampleModal"
-  | Проверка Bootstrap js
-
-.modal.fade id="exampleModal" tabindex="-1"
-  .modal-dialog
-    .modal-content
-      .modal-header
-        h5.modal-title Bootstrap работает!
-        button.btn-close type="button" data-bs-dismiss="modal"
-      .modal-body
-        | JavaScript Bootstrap подключен!
+.row.align-items-md-stretch.mt-4
+  .col-md-6.mb-4
+    .h-100.p-5.bg-white.border.rounded-3
+      h2 Квартиры и площади
+      p Учет всех помещений дома, включая разделенные квартиры с несколькими собственниками (параметр `fragmented`), расчет площадей и долей.
+      = link_to 'Перейти к квартирам', apartments_path, class: 'btn btn-outline-primary'
+  .col-md-6.mb-4
+    .h-100.p-5.bg-white.border.rounded-3
+      h2 Опросы и голосования
+      p Создание вопросов, сбор голосов (За / Против / Воздержался) и автоматический расчет процентов по площади с учетом абсолютного голосования.
+      = link_to 'Перейти к опросам', surveys_path, class: 'btn btn-outline-primary'
