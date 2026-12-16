@@ -15,24 +15,71 @@
 
 в примерах указано как нужно учитывать несколько собственников в одной квартире это параметр fragmented. А также если нужно учитывать при голосовании абсолютный процент голосов это absolute для Question
 
+### Быстрый старт
+
 ```bash
-# инициализация
+docker compose up --build
+```
+Доступен по ссылке: http://localhost
+
+
+### Пошаговый запуск
+
+```bash
+# Советую вносить квартиры через файл, для этого выполните команды
+# скопировать файл с примерами и далее заполните данные в них.
+for f in db/seeds/*.rb.example; do cp "$f" "${f%.example}"; done
+# если нужны только квартиры
+cp db/seeds/01_apartments.rb.example db/seeds/01_apartments.rb
+
+# инициализация без Docker
 bin/rails db:migrate
+# загрузку данных
 bin/rails db:seed
+
+# для запуска два разных окна
+bin/rails s
+yarn build:css --watch
+
+Доступен по ссылке: http://localhost:3000
 
 # тесты
 bin/rails test
 ```
 
-## Запуск
+### Запуск через Docker Compose
 
-```shell
-# Советую вносить квартиры через файл, для этого выполните команды
-# 1. скопировать файл с примерами и далее заполните данные в них.
-for f in db/seeds/*.rb.example; do cp "$f" "${f%.example}"; done
-# если нужны только квартиры
-cp db/seeds/01_apartments.rb.example db/seeds/01_apartments.rb
-# 2. Выполнить загрузку данных
-bin/rails db:seed
+Для максимального удобства в проекте настроен `docker-compose.yml`, который автоматически управляет сборкой, портами и volumes для сохранения базы данных.
 
-```
+1. **Создайте файл `.env` из примера:**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Запуск приложения:**
+   ```bash
+   docker compose up --build -d
+   ```
+   После запуска приложение будет доступно по адресу: **http://localhost**
+
+   *(При первом запуске миграции базы данных выполняются автоматически. Если вы хотите загрузить начальные данные из файлов примеров в `db/seeds/`, выполните):*
+   ```bash
+   # Скопировать файлы примеров (если еще не скопированы)
+   for f in db/seeds/*.rb.example; do cp "$f" "${f%.example}"; done
+
+   # Загрузить seeds в запущенный контейнер
+   docker compose exec web bin/rails db:seed
+   ```
+
+3. **Запуск тестов:**
+   ```bash
+   docker compose run --rm web bin/rails test
+   ```
+
+4. **Остановка приложения:**
+   ```bash
+   docker compose down
+   
+   # Просмотр логов
+   docker compose logs
+   ```
