@@ -19,7 +19,35 @@
 require 'test_helper'
 
 class AnswerTest < ActiveSupport::TestCase
-  # test "the truth" do
-  #   assert true
-  # end
+  setup do
+    @answer = answers(:answer_one_survey_one)
+  end
+
+  test 'should be valid' do
+    assert @answer.valid?
+  end
+
+  test 'requires vote' do
+    @answer.vote = nil
+    assert_not @answer.valid?
+    assert_not_empty @answer.errors[:vote]
+  end
+
+  test 'requires unique apartment and question combination' do
+    duplicate_answer = Answer.new(
+      apartment: @answer.apartment,
+      question: @answer.question,
+      vote: :no
+    )
+    assert_not duplicate_answer.valid?
+    assert_not_empty duplicate_answer.errors[:apartment_id]
+  end
+
+  test 'vote enum values' do
+    assert @answer.yes?
+    @answer.vote = :no
+    assert @answer.no?
+    @answer.vote = :neutral
+    assert @answer.neutral?
+  end
 end

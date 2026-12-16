@@ -17,7 +17,20 @@
 require 'test_helper'
 
 class QuestionTest < ActiveSupport::TestCase
-  # test "the truth" do
-  #   assert true
-  # end
+  setup do
+    @question = questions(:one)
+  end
+
+  test 'should be valid' do
+    assert @question.valid?
+  end
+
+  test 'belongs to survey' do
+    assert_respond_to @question, :survey
+    assert_not_nil @question.survey
+  end
+
+  test 'scope by_name' do
+    assert_includes Question.by_name(@question.name), @question
+  end
 end
